@@ -36,6 +36,8 @@ const wordEl = document.getElementById("word");
 const messageEl = document.getElementById("message");
 const keyboardEl = document.getElementById("keyboard");
 const restartBtn = document.getElementById("restart");
+const modalEl = document.getElementById("modal");
+const answerEl = document.getElementById("answer");
 
 const streakEl = document.getElementById("streak");
 const bestEl = document.getElementById("best");
@@ -75,14 +77,14 @@ function newGame() {
   guessed = new Set();
   wrong = 0;
   over = false;
-  restartBtn.classList.add("invisible");
+  modalEl.hidden = true;
 
   categoryEl.textContent = category;
   messageEl.textContent = "";
   parts.forEach((part) => part.classList.remove("show"));
   keyboardEl.querySelectorAll("button").forEach((btn) => {
     btn.disabled = false;
-    btn.classList.remove("!bg-emerald-600", "!text-white", "!bg-rose-600", "!text-white");
+    btn.classList.remove("!bg-neutral-900", "!border-neutral-900", "!text-white", "!bg-neutral-100", "!text-neutral-300");
   });
 
   render();
@@ -95,7 +97,7 @@ function render() {
       const slot = document.createElement("span");
       const found = guessed.has(letter);
       slot.textContent = found || over ? letter : "";
-      slot.className = "w-5 h-9 sm:w-7 sm:h-10 border-b-4 border-slate-400 text-xl sm:text-2xl font-bold uppercase";
+      slot.className = "w-5 h-9 sm:w-7 sm:h-10 border-b-2 border-neutral-300 text-xl sm:text-2xl font-semibold uppercase";
       if (over && !found) slot.classList.add("text-rose-600");
       return slot;
     })
@@ -110,21 +112,23 @@ function guess(letter) {
   btn.disabled = true;
 
   if (word.includes(letter)) {
-    btn.classList.add("!bg-emerald-600", "!text-white");
+    btn.classList.add("!bg-neutral-900", "!border-neutral-900", "!text-white");
   } else {
-    btn.classList.add("!bg-rose-600", "!text-white");
+    btn.classList.add("!bg-neutral-100", "!text-neutral-300");
     parts[wrong].classList.add("show");
     wrong++;
   }
 
   if ([...word].every((l) => guessed.has(l))) {
     setStreak(streak + 1);
-    endGame("You win! 🎉", "text-emerald-600");
+    endGame("You Guessed It!", "bg-emerald-100 text-emerald-700");
     nextTimer = setTimeout(newGame, NEXT_DELAY);
   } else if (wrong === MAX_WRONG) {
     setStreak(0);
-    endGame("Game over!", "text-rose-600");
-    restartBtn.classList.remove("invisible");
+    endGame("Game over!", "bg-rose-100 text-rose-700");
+    answerEl.textContent = word;
+    modalEl.hidden = false;
+    restartBtn.focus();
   }
 
   render();
@@ -133,7 +137,7 @@ function guess(letter) {
 function endGame(text, color) {
   over = true;
   messageEl.textContent = text;
-  messageEl.className = `mt-2 sm:mt-4 h-7 text-lg font-semibold ${color}`;
+  messageEl.className = `mx-auto mt-3 sm:mt-4 h-8 w-fit rounded-full px-4 text-base font-semibold leading-8 empty:invisible ${color}`;
   keyboardEl.querySelectorAll("button").forEach((btn) => (btn.disabled = true));
 }
 
@@ -143,7 +147,7 @@ for (const letter of "abcdefghijklmnopqrstuvwxyz") {
   btn.textContent = letter.toUpperCase();
   btn.dataset.letter = letter;
   btn.className =
-    "rounded-md bg-slate-200 h-11 touch-manipulation font-semibold enabled:hover:bg-slate-300 enabled:cursor-pointer disabled:opacity-60";
+    "rounded-lg border border-neutral-200 h-11 touch-manipulation text-sm font-medium transition-colors enabled:hover:bg-neutral-100 enabled:cursor-pointer disabled:cursor-default";
   btn.addEventListener("click", () => guess(letter));
   keyboardEl.appendChild(btn);
 }
