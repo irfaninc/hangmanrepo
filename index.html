@@ -8,7 +8,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-800 flex items-center justify-center p-4">
-  <main class="w-full max-w-lg bg-white rounded-2xl shadow-xl p-6 text-center">
+  <main class="w-full max-w-lg bg-white rounded-2xl shadow-xl p-6 pt-14 sm:pt-6 text-center relative">
+    <button id="restart" class="absolute top-3 right-3 rounded-lg bg-amber-500 px-3 py-1.5 text-sm font-semibold text-slate-900 hover:bg-amber-400 cursor-pointer">New game</button>
+
     <h1 class="text-3xl font-bold tracking-wide">Hangman</h1>
     <p class="mt-1 text-slate-500">Category: <span id="category" class="font-semibold text-amber-600"></span></p>
 
@@ -38,8 +40,6 @@
     <p id="message" class="mt-4 h-7 text-lg font-semibold" aria-live="polite"></p>
 
     <div id="keyboard" class="mt-2 grid grid-cols-7 sm:grid-cols-9 gap-2"></div>
-
-    <button id="restart" class="mt-6 rounded-lg bg-amber-500 px-5 py-2 font-semibold text-slate-900 hover:bg-amber-400 cursor-pointer">New game</button>
   </main>
 
   <script src="script.js"></script>

@@ -51,7 +51,7 @@ function newGame() {
   guessed = new Set();
   wrong = 0;
   over = false;
-  restartBtn.textContent = "Skip word";
+  restartBtn.classList.add("invisible");
 
   categoryEl.textContent = category;
   messageEl.textContent = "";
@@ -96,12 +96,11 @@ function guess(letter) {
   if ([...word].every((l) => guessed.has(l))) {
     setStreak(streak + 1);
     endGame("You win! 🎉", "text-emerald-600");
-    restartBtn.textContent = "Next word";
     nextTimer = setTimeout(newGame, NEXT_DELAY);
   } else if (wrong === MAX_WRONG) {
     setStreak(0);
     endGame("Game over!", "text-rose-600");
-    restartBtn.textContent = "New game";
+    restartBtn.classList.remove("invisible");
   }
 
   render();
@@ -132,11 +131,7 @@ document.addEventListener("keydown", (e) => {
   else if (key === "enter" && over && e.target !== restartBtn) newGame();
 });
 
-// Skipping an unfinished word counts as a loss, so it can't be used to protect a streak
-restartBtn.addEventListener("click", () => {
-  if (!over) setStreak(0);
-  newGame();
-});
+restartBtn.addEventListener("click", newGame);
 
 setStreak(streak);
 newGame();
