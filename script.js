@@ -1,8 +1,32 @@
 const WORDS = {
-  Animals: ["elephant", "giraffe", "penguin", "dolphin", "kangaroo", "octopus", "cheetah", "squirrel"],
-  Fruits: ["banana", "pineapple", "mango", "strawberry", "watermelon", "papaya", "blueberry", "coconut"],
-  Countries: ["canada", "brazil", "japan", "egypt", "norway", "philippines", "morocco", "iceland"],
-  Sports: ["basketball", "tennis", "volleyball", "swimming", "archery", "cricket", "badminton", "surfing"],
+  Animals: [
+    "elephant", "giraffe", "penguin", "dolphin", "kangaroo", "octopus", "cheetah", "squirrel",
+    "tiger", "zebra", "gorilla", "crocodile", "flamingo", "hedgehog", "raccoon", "buffalo",
+    "leopard", "otter", "walrus", "chameleon",
+  ],
+  Fruits: [
+    "banana", "pineapple", "mango", "strawberry", "watermelon", "papaya", "blueberry", "coconut",
+    "apple", "orange", "grape", "cherry", "peach", "guava", "lychee", "avocado",
+    "raspberry", "pomegranate", "durian", "apricot",
+  ],
+  Countries: [
+    "canada", "brazil", "japan", "egypt", "norway", "philippines", "morocco", "iceland",
+    "france", "mexico", "india", "kenya", "peru", "sweden", "vietnam", "malaysia",
+    "portugal", "argentina", "thailand", "greece",
+  ],
+  Sports: [
+    "basketball", "tennis", "volleyball", "swimming", "archery", "cricket", "badminton", "surfing",
+    "football", "baseball", "boxing", "cycling", "golf", "hockey", "rugby", "fencing",
+    "skiing", "karate", "bowling", "gymnastics",
+  ],
+  Foods: [
+    "pizza", "burger", "noodles", "pancake", "sandwich", "dumpling", "spaghetti", "omelette",
+    "sushi", "biscuit", "chocolate", "popcorn", "lasagna", "porridge", "waffle",
+  ],
+  Jobs: [
+    "doctor", "teacher", "engineer", "pilot", "farmer", "dentist", "plumber", "architect",
+    "firefighter", "journalist", "carpenter", "chef", "nurse", "lawyer", "electrician",
+  ],
 };
 
 const parts = document.querySelectorAll(".part");
