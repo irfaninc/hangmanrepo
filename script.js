@@ -13,18 +13,35 @@ const messageEl = document.getElementById("message");
 const keyboardEl = document.getElementById("keyboard");
 const restartBtn = document.getElementById("restart");
 
+const streakEl = document.getElementById("streak");
+const bestEl = document.getElementById("best");
+
 const MAX_WRONG = parts.length;
+const NEXT_DELAY = 1500; // pause after a win before the next word
 
 let word = "";
 let guessed = new Set();
 let wrong = 0;
 let over = false;
+let nextTimer = null;
+let streak = Number(localStorage.getItem("hangman-streak")) || 0;
+let best = Number(localStorage.getItem("hangman-best")) || 0;
+
+function setStreak(value) {
+  streak = value;
+  best = Math.max(best, streak);
+  localStorage.setItem("hangman-streak", streak);
+  localStorage.setItem("hangman-best", best);
+  streakEl.textContent = streak;
+  bestEl.textContent = best;
+}
 
 function pick(list) {
   return list[Math.floor(Math.random() * list.length)];
 }
 
 function newGame() {
+  clearTimeout(nextTimer);
   const category = pick(Object.keys(WORDS));
   const previous = word;
   do {
@@ -34,6 +51,7 @@ function newGame() {
   guessed = new Set();
   wrong = 0;
   over = false;
+  restartBtn.textContent = "Skip word";
 
   categoryEl.textContent = category;
   messageEl.textContent = "";
@@ -76,9 +94,14 @@ function guess(letter) {
   }
 
   if ([...word].every((l) => guessed.has(l))) {
+    setStreak(streak + 1);
     endGame("You win! 🎉", "text-emerald-600");
+    restartBtn.textContent = "Next word";
+    nextTimer = setTimeout(newGame, NEXT_DELAY);
   } else if (wrong === MAX_WRONG) {
+    setStreak(0);
     endGame("Game over!", "text-rose-600");
+    restartBtn.textContent = "New game";
   }
 
   render();
@@ -109,6 +132,11 @@ document.addEventListener("keydown", (e) => {
   else if (key === "enter" && over && e.target !== restartBtn) newGame();
 });
 
-restartBtn.addEventListener("click", newGame);
+// Skipping an unfinished word counts as a loss, so it can't be used to protect a streak
+restartBtn.addEventListener("click", () => {
+  if (!over) setStreak(0);
+  newGame();
+});
 
+setStreak(streak);
 newGame();
