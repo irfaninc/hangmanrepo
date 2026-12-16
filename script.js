@@ -95,7 +95,7 @@ function render() {
       const slot = document.createElement("span");
       const found = guessed.has(letter);
       slot.textContent = found || over ? letter : "";
-      slot.className = "w-7 h-10 border-b-4 border-slate-400 text-2xl font-bold uppercase";
+      slot.className = "w-5 h-9 sm:w-7 sm:h-10 border-b-4 border-slate-400 text-xl sm:text-2xl font-bold uppercase";
       if (over && !found) slot.classList.add("text-rose-600");
       return slot;
     })
@@ -133,7 +133,7 @@ function guess(letter) {
 function endGame(text, color) {
   over = true;
   messageEl.textContent = text;
-  messageEl.className = `mt-4 h-7 text-lg font-semibold ${color}`;
+  messageEl.className = `mt-2 sm:mt-4 h-7 text-lg font-semibold ${color}`;
   keyboardEl.querySelectorAll("button").forEach((btn) => (btn.disabled = true));
 }
 
@@ -143,7 +143,7 @@ for (const letter of "abcdefghijklmnopqrstuvwxyz") {
   btn.textContent = letter.toUpperCase();
   btn.dataset.letter = letter;
   btn.className =
-    "rounded-md bg-slate-200 py-2 font-semibold enabled:hover:bg-slate-300 enabled:cursor-pointer disabled:opacity-60";
+    "rounded-md bg-slate-200 h-11 touch-manipulation font-semibold enabled:hover:bg-slate-300 enabled:cursor-pointer disabled:opacity-60";
   btn.addEventListener("click", () => guess(letter));
   keyboardEl.appendChild(btn);
 }
