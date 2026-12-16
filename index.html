@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hangman</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800 flex items-center justify-center p-4">
+  <main class="w-full max-w-lg bg-white rounded-2xl shadow-xl p-6 text-center">
+    <h1 class="text-3xl font-bold tracking-wide">Hangman</h1>
+    <p class="mt-1 text-slate-500">Category: <span id="category" class="font-semibold text-amber-600"></span></p>
+
+    <svg viewBox="0 0 200 220" class="mx-auto mt-4 h-48" fill="none" stroke-width="5" stroke-linecap="round" role="img" aria-label="Gallows drawing">
+      <g class="stroke-slate-400">
+        <path d="M20 210H120M50 210V15H140V40"/>
+      </g>
+      <g class="stroke-slate-800">
+        <circle class="part" cx="140" cy="60" r="20"/>
+        <path class="part" d="M140 80V140"/>
+        <path class="part" d="M140 95L112 118"/>
+        <path class="part" d="M140 95L168 118"/>
+        <path class="part" d="M140 140L115 180"/>
+        <path class="part" d="M140 140L165 180"/>
+      </g>
+    </svg>
+
+    <p class="mt-2 text-sm text-slate-500">Wrong guesses left: <span id="lives" class="font-semibold text-slate-800"></span></p>
+
+    <div id="word" class="mt-4 flex flex-wrap justify-center gap-2" aria-live="polite"></div>
+
+    <p id="message" class="mt-4 h-7 text-lg font-semibold" aria-live="polite"></p>
+
+    <div id="keyboard" class="mt-2 grid grid-cols-7 sm:grid-cols-9 gap-2"></div>
+
+    <button id="restart" class="mt-6 rounded-lg bg-amber-500 px-5 py-2 font-semibold text-slate-900 hover:bg-amber-400 cursor-pointer">New game</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

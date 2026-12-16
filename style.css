@@ -1,0 +1,9 @@
+/* Body parts stay hidden until a wrong guess reveals them */
+.part {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.part.show {
+  opacity: 1;
+}
